@@ -10,7 +10,7 @@
 
 <script setup>
   import HeaderWeather from '@/components/HeaderWeather.vue'
-
+  import { RouterView } from 'vue-router'
 </script>
 
 <style>

@@ -78,8 +78,8 @@ export const useWeatherStore = defineStore('weather', () => {
 
   // 获取城市天气预报
   const getCityForecast = async (adcode) => {
-    const res = await getWeather(adcode, 'all').forecasts[0].casts
-    cityForecast.value = formatForecastList(res)
+    const res = await getWeather(adcode, 'all')
+    cityForecast.value = formatForecastList(res.forecasts[0].casts)
     return cityForecast.value
   }
 

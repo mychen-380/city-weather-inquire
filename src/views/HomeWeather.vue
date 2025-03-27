@@ -49,7 +49,8 @@
 
     <div class="home-recent">
       <div class="home-recent-title">近期天气</div>
-      <RecentWeather></RecentWeather>
+      <!-- v-if:当父组件的值准备好时再传递给子组件-->
+      <RecentWeather v-if="adcode" :adcode="adcode"></RecentWeather>
     </div>
   </div>
 </template>
@@ -184,7 +185,7 @@ onMounted(async () => {
 
       .home-city-temp {
         display: flex;
-        padding: 0.5rem 1rem;
+        padding: 0.7rem 1rem;
         --tw-bg-opacity: 1;
         background-color: rgb(0 78 113 / var(--tw-bg-opacity));
         justify-content: space-between;

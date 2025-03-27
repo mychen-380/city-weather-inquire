@@ -15,7 +15,7 @@
     </div>
     <hr />
     <div class="city-bottom">
-      <RecentWeather></RecentWeather>
+      <RecentWeather :adcode="adcode"></RecentWeather>
     </div>
   </div>
 </template>
