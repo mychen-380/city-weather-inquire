@@ -26,8 +26,8 @@ export const useWeatherStore = defineStore('weather', () => {
   // 获取当前城市天气
   const getLocalWeather = async (adcode) => {
     const res = await getWeather(adcode, 'base')
-    localWeather.value = res.lives[0]
-    return res.lives[0]
+    localWeather.value = res
+    return res
   }
 
   // 根据关键字搜索城市
@@ -71,9 +71,9 @@ export const useWeatherStore = defineStore('weather', () => {
 
   // 获取城市天气
   const getCityWeather = async (adcode) => {
-    const res = await getWeather(adcode, 'base').lives[0]
-    searchCityWeather.value = res
-    return res
+    const res = await getWeather(adcode, 'base')
+    searchCityWeather.value = res.lives[0]
+    return res.lives[0]
   }
 
   // 获取城市天气预报
@@ -139,11 +139,11 @@ export const useWeatherStore = defineStore('weather', () => {
   }
 
   // 获取保存的城市天气
-  const getSavedCityWeather = async (adcode) => {
+  const getSavedCityWeather = async () => {
     savedCityList.value = []
     for (const adcode of savedAdcodeList.value) {
-      const res = await getWeather(adcode, 'base').lives[0]
-      savedCityList.value.push(res)
+      const res = await getWeather(adcode, 'base')
+      savedCityList.value.push(res.lives[0])
     }
     return savedCityList.value
   }

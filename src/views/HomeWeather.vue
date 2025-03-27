@@ -21,10 +21,31 @@
         </li>
       </ul>
     </div>
-    <h2 :style="{ marginTop: keyword.length ? '4rem' : '0' }">
+    <h2
+      v-if="weatherStore.savedCityList.length === 0"
+      :style="{ marginTop: keyword.length ? '4rem' : '0' }"
+    >
       暂时没有保存过城市天气信息,请查询后点击右上角"+"号保存。
     </h2>
 
+    <!-- 保存的城市列表 -->
+    <div class="home-city">
+      <div
+        class="home-city-item"
+        v-for="item in weatherStore.savedCityList"
+        :key="item.adcode"
+        v-if="keyword.length === 0"
+      >
+        <div class="home-city-temp">
+          <span>{{ item.city }}</span>
+          <span>{{ item.temperature }}度</span>
+        </div>
+        <div class="home-city-btn">
+          <button @click="handleLook(item)">查看</button>
+          <button @click="handleDelete(item.adcode)">删除</button>
+        </div>
+      </div>
+    </div>
 
     <div class="home-recent">
       <div class="home-recent-title">近期天气</div>
@@ -34,14 +55,14 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
 import RecentWeather from '@/components/RecentWeather.vue'
 import { useWeatherStore } from '@/stores/weather'
 import router from '@/router'
 
 const weatherStore = useWeatherStore()
 const keyword = ref('')
-// const adcode = ref('')
+const adcode = ref('')
 
 // 根据关键字搜索城市
 const handleInput = async () => {
@@ -60,6 +81,28 @@ const handleClick = (item) => {
     },
   })
 }
+
+// 查看保存的城市天气
+const handleLook = async (item) => {
+  router.push({
+    name: 'city',
+    params: { adcode: item.adcode },
+    query: { search: item.city },
+  })
+}
+// 删除保存的城市
+const handleDelete = (adcode) => {
+  weatherStore.removeCity(adcode)
+}
+
+// 挂载时获取本地城市和保存的城市天气
+onMounted(async () => {
+  const local = await weatherStore.getLocalCity()
+  // console.log('保存的城市列表：', weatherStore.savedCityList)
+  await weatherStore.getSavedCityWeather()
+  // console.log('获取后的城市列表：', weatherStore.savedCityList)
+  adcode.value = local.adcode
+})
 </script>
 
 <style lang="scss" scoped>
@@ -116,6 +159,54 @@ const handleClick = (item) => {
   h2 {
     text-align: center;
     color: #fff;
+  }
+
+  .home-city {
+    margin-top: 0.5rem;
+    margin-bottom: 2rem;
+    color: #fff;
+
+    .home-city-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.3rem;
+      margin-bottom: 1rem;
+
+      &:hover {
+        .home-city-temp {
+          width: 80%;
+        }
+
+        .home-city-btn button {
+          display: block;
+        }
+      }
+
+      .home-city-temp {
+        display: flex;
+        padding: 0.5rem 1rem;
+        --tw-bg-opacity: 1;
+        background-color: rgb(0 78 113 / var(--tw-bg-opacity));
+        justify-content: space-between;
+        cursor: pointer;
+        width: 100%;
+        transition: all 0.3s;
+      }
+
+      .home-city-btn {
+        display: flex;
+        gap: 0.5rem;
+
+        button {
+          display: none;
+          text-align: center;
+          --tw-bg-opacity: 1;
+          background-color: rgb(234 179 8 / var(--tw-bg-opacity));
+          width: 80px;
+          cursor: pointer;
+        }
+      }
+    }
   }
 
   .home-recent {
