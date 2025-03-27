@@ -3,7 +3,7 @@ import { ref } from 'vue'
 // 导入api接口函数
 import { getCity, getAdcode, getWeather } from '@/apis'
 
-export const useWeatherStore = defineStore('weather',() => {
+export const useWeatherStore = defineStore('weather', () => {
   // 定义状态变量
   const localCity = ref('') //当前城市信息
   const localWeather = ref({}) //当前城市天气
@@ -25,18 +25,18 @@ export const useWeatherStore = defineStore('weather',() => {
 
   // 获取当前城市天气
   const getLocalWeather = async (adcode) => {
-    const res = await getWeather(adcode, 'base').lives[0]
-    localWeather.value = res
-    return res
+    const res = await getWeather(adcode, 'base')
+    localWeather.value = res.lives[0]
+    return res.lives[0]
   }
 
   // 根据关键字搜索城市
   const searchCity = async (keyword) => {
     searchCityList.value = []
-    if(!keyword) return []
+    if (!keyword) return []
 
     const res = await getAdcode(keyword)
-    if(res.status === '1'){
+    if (res.status === '1') {
       searchCityList.value = formatCityData(res.geocodes, keyword)
     }
     return searchCityList.value
@@ -45,22 +45,20 @@ export const useWeatherStore = defineStore('weather',() => {
   // 格式化城市数据
   const formatCityData = (data, keyword) => {
     const result = []
-    data.forEach(item => {
-      if(item.level === '区县' && item.district.includes(keyword)){
+    data.forEach((item) => {
+      if (item.level === '区县' && item.district.includes(keyword)) {
         result.push({
           type: 'district',
           name: item.district,
           adcode: item.adcode,
         })
-      }
-      else if(item.level === '市' && item.city.includes(keyword)){
+      } else if (item.level === '市' && item.city.includes(keyword)) {
         result.push({
           type: 'city',
           name: item.city,
           adcode: item.adcode,
         })
-      }
-      else if(item.level === '省' && item.province.includes(keyword)){
+      } else if (item.level === '省' && item.province.includes(keyword)) {
         result.push({
           type: 'province',
           name: item.province,
@@ -70,7 +68,7 @@ export const useWeatherStore = defineStore('weather',() => {
     })
     return result
   }
-    
+
   // 获取城市天气
   const getCityWeather = async (adcode) => {
     const res = await getWeather(adcode, 'base').lives[0]
@@ -90,19 +88,17 @@ export const useWeatherStore = defineStore('weather',() => {
     const result = []
     const days = ['周日', '周一', '周二', '周三', '周四', '周五', '周六']
     let index = 0
-    
-    data.forEach(item => {
+
+    data.forEach((item) => {
       let week = ''
       const date = new Date(item.date)
       const dayOfWeek = date.getDay()
 
-      if(index === 0){
+      if (index === 0) {
         week = '今天'
-      }
-      else if(index === 1){
+      } else if (index === 1) {
         week = '明天'
-      }
-      else{
+      } else {
         week = days[dayOfWeek]
       }
 
@@ -121,10 +117,10 @@ export const useWeatherStore = defineStore('weather',() => {
 
     return result
   }
-  
+
   // 保存城市
   const saveCity = (adcode) => {
-    if(!savedAdcodeList.value.includes(adcode)){
+    if (!savedAdcodeList.value.includes(adcode)) {
       savedAdcodeList.value.push(adcode)
       localStorage.setItem('adcodeArray', JSON.stringify(savedAdcodeList.value))
     }
@@ -132,23 +128,27 @@ export const useWeatherStore = defineStore('weather',() => {
 
   // 删除保存的城市
   const removeCity = (adcode) => {
-    const updateAdcodeList = savedAdcodeList.value.filter(item => item !== adcode)
+    const updateAdcodeList = savedAdcodeList.value.filter(
+      (item) => item !== adcode
+    )
     localStorage.setItem('adcodeArray', JSON.stringify(updateAdcodeList))
-    savedCityList.value = savedCityList.value.filter(item => item.adcode !== adcode)
+    savedCityList.value = savedCityList.value.filter(
+      (item) => item.adcode !== adcode
+    )
     savedAdcodeList.value = updateAdcodeList
   }
 
   // 获取保存的城市天气
   const getSavedCityWeather = async (adcode) => {
     savedCityList.value = []
-    for(const adcode of savedAdcodeList.value){
+    for (const adcode of savedAdcodeList.value) {
       const res = await getWeather(adcode, 'base').lives[0]
       savedCityList.value.push(res)
     }
     return savedCityList.value
   }
-  
-  return{
+
+  return {
     localCity,
     localWeather,
     searchCityList,

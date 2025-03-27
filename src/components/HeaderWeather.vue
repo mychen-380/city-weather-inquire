@@ -8,15 +8,25 @@
         </div>
       </router-link>
       <div class="local-weather">
-        <h4 class="local">武汉市</h4>
-        <span class="text-sm">实时天气：多云 27℃</span>
-        <span class="text-sm">西风4级</span>
+        <h4 class="local">{{ weatherStore.localCity.city }}</h4>
+        <span class="text-sm"
+          >实时天气：{{ weatherStore.localWeather.weather }} &nbsp;{{
+            weatherStore.localWeather.temperature
+          }}℃</span
+        >
+        <span class="text-sm"
+          >{{ weatherStore.localWeather.winddirection }}风{{
+            weatherStore.localWeather.windpower
+          }}级</span
+        >
       </div>
       <div class="right-icon">
         <el-icon class="info-icon" @click="showDialog = true"
           ><InfoFilled
         /></el-icon>
-        <el-icon class="add-icon"><Plus /></el-icon>
+        <el-icon class="add-icon" v-if="showAdd" @click="handleAdd"
+          ><Plus
+        /></el-icon>
       </div>
     </nav>
   </header>
@@ -41,9 +51,39 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted, computed } from 'vue'
+import { useRoute } from 'vue-router'
+import { useWeatherStore } from '@/stores/weather'
 
+const route = useRoute()
+const weatherStore = useWeatherStore()
+// 控制信息弹窗,默认关闭
 const showDialog = ref(false)
+
+// 计算属性：判断是否显示添加按钮
+const showAdd = computed(() => {
+  // 当路由包含search参数，并且当前城市adcode不在已保存城市列表中时，显示添加按钮
+  return (
+    'search' in route.query &&
+    !weatherStore.savedAdcodeList.includes(route.params.adcode)
+  )
+})
+
+// 处理添加城市事件
+const handleAdd = () => {
+  // 调用weatherStore的saveCity方法，保存当前城市adcode
+  weatherStore.saveCity(route.params.adcode)
+}
+
+// 组件挂载时获取当前城市和天气
+onMounted(async () => {
+  // 获取当前城市信息
+  const res = await weatherStore.getLocalCity()
+  if (res) {
+    // 如果获取成功，根据adcode获取本地城市天气
+    await weatherStore.getLocalWeather(res.adcode)
+  }
+})
 </script>
 
 <style lang="scss" scoped>
