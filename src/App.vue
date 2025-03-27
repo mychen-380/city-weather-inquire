@@ -10,6 +10,7 @@
 
 <script setup>
   import HeaderWeather from '@/components/HeaderWeather.vue'
+
 </script>
 
 <style>
