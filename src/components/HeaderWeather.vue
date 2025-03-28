@@ -90,8 +90,6 @@ onMounted(async () => {
 .header-com {
   width: 100%;
   padding: 28px 0;
-  outline: 5px solid transparent;
-  outline-offset: 2px;
   box-shadow: 0 6px 6px 1px rgba(0, 0, 0, 0.1),
     0 2px 4px -2px rgba(0, 0, 0, 0.1);
   border-color: rgb(0, 78, 113);
@@ -221,11 +219,11 @@ onMounted(async () => {
 /* 过渡效果 */
 .fade-enter-active,
 .fade-leave-active {
-  transition: opacity 0.6s ease;
+  transition: opacity 0.6s ease; //透明度变化过渡时间
 }
 
 .fade-enter-from,
 .fade-leave-to {
-  opacity: 0;
+  opacity: 0; //初始和结束状态的透明度为 0
 }
 </style>

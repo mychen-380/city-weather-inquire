@@ -1,5 +1,7 @@
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
+// 导入pinia持久化插件
+import persist from 'pinia-plugin-persistedstate'
 
 import App from './App.vue'
 import router from './router'
@@ -12,8 +14,11 @@ import VueEcharts from 'vue-echarts'
 import 'echarts'
 
 const app = createApp(App)
+const pinia = createPinia()
 
-app.use(createPinia())
+// Pinia持久化插件配置
+pinia.use(persist)
+app.use(pinia)
 app.use(router)
 // 全局注册echarts
 app.component('v-chart', VueEcharts)
