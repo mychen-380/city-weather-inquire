@@ -1,0 +1,44 @@
+{
+  "id": "",
+  "name": "",
+  "font_family": "iconfont",
+  "css_prefix_text": "icon-",
+  "description": "",
+  "glyphs": [
+    {
+      "icon_id": "3571527",
+      "name": "sun1",
+      "font_class": "sun1",
+      "unicode": "ed97",
+      "unicode_decimal": 60823
+    },
+    {
+      "icon_id": "6808557",
+      "name": "sun2",
+      "font_class": "sun2",
+      "unicode": "ede9",
+      "unicode_decimal": 60905
+    },
+    {
+      "icon_id": "10331563",
+      "name": "sun3",
+      "font_class": "sun3",
+      "unicode": "e6a2",
+      "unicode_decimal": 59042
+    },
+    {
+      "icon_id": "10833313",
+      "name": "sun4",
+      "font_class": "sun4",
+      "unicode": "e636",
+      "unicode_decimal": 58934
+    },
+    {
+      "icon_id": "12721316",
+      "name": "sun5",
+      "font_class": "sun5",
+      "unicode": "e764",
+      "unicode_decimal": 59236
+    }
+  ]
+}

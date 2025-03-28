@@ -173,25 +173,23 @@ onMounted(async () => {
       gap: 0.3rem;
       margin-bottom: 1rem;
 
+      .home-city-temp {
+        display: flex;
+        padding: 0.7rem 1rem;
+        background-color: rgb(0 78 113);
+        justify-content: space-between;
+        cursor: pointer;
+        width: 100%;
+        transition: all 0.5s;
+      }
+
       &:hover {
         .home-city-temp {
           width: 80%;
         }
-
         .home-city-btn button {
           display: block;
         }
-      }
-
-      .home-city-temp {
-        display: flex;
-        padding: 0.7rem 1rem;
-        --tw-bg-opacity: 1;
-        background-color: rgb(0 78 113 / var(--tw-bg-opacity));
-        justify-content: space-between;
-        cursor: pointer;
-        width: 100%;
-        transition: all 0.3s;
       }
 
       .home-city-btn {
@@ -201,8 +199,8 @@ onMounted(async () => {
         button {
           display: none;
           text-align: center;
-          --tw-bg-opacity: 1;
-          background-color: rgb(234 179 8 / var(--tw-bg-opacity));
+          background-color: rgb(234 179 8);
+          border: none;
           width: 80px;
           cursor: pointer;
         }

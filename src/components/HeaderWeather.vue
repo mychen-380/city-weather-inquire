@@ -3,7 +3,7 @@
     <nav class="nav-com">
       <router-link to="/">
         <div class="title">
-          <el-icon><Sunny /></el-icon>
+          <i class="iconfont icon-sun3"></i>
           <p class="xzd-weather">新中地天气</p>
         </div>
       </router-link>
@@ -99,7 +99,7 @@ onMounted(async () => {
 
   .nav-com {
     position: relative;
-    width: 65%;
+    width: 70%;
     margin: 0 auto;
     display: flex;
     align-items: center;
@@ -107,6 +107,7 @@ onMounted(async () => {
     a {
       text-decoration: none;
       color: #fff;
+      cursor: pointer;
     }
 
     .title {
@@ -114,20 +115,21 @@ onMounted(async () => {
       align-items: center;
       cursor: pointer;
 
-      .el-icon {
-        font-size: 30px;
+      .icon-sun3 {
+        font-size: 34px;
         margin-right: 7px;
+        margin-left: 30px;
       }
 
       .xzd-weather {
-        font-size: 25px;
+        font-size: 26px;
         font-weight: 400;
-        margin-right: 20px;
+        margin-right: 23px;
       }
     }
 
     .local-weather {
-      width: 33%;
+      width: 31%;
       display: flex;
       justify-content: space-between;
       align-items: center;

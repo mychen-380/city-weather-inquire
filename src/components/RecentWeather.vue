@@ -48,8 +48,8 @@ const renderChart = (data) => {
     // 图表网格
     grid: {
       top: 30, // 上边距
-      left: 120, // 左边距
-      right: 120, // 右边距
+      left: 100, // 左边距
+      right: 100, // 右边距
       bottom: 30, // 下边距
     },
     // 配置数据系列
@@ -121,7 +121,8 @@ watch(
 <style scoped>
 .recent-weather {
   margin-top: 0.5rem;
-  padding: 2.5rem 3rem 1rem 3rem;
+  margin-bottom: 2rem;
+  padding: 2.5rem 2rem 1rem 2rem;
   border-radius: 0.25rem;
   background-color: #004e71;
 
