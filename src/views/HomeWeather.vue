@@ -70,7 +70,7 @@ const handleInput = async () => {
   await weatherStore.searchCity(keyword.value)
 }
 
-// 点击搜索的城市名跳转城市详情路由页面
+// 点击搜索的城市名路由跳转城市详情页面
 const handleClick = (item) => {
   router.push({
     name: 'city',

@@ -26,8 +26,8 @@ export const useWeatherStore = defineStore('weather', () => {
   // 获取当前城市天气
   const getLocalWeather = async (adcode) => {
     const res = await getWeather(adcode, 'base')
-    localWeather.value = res
-    return res
+    localWeather.value = res.lives[0]
+    return res.lives[0]
   }
 
   // 根据关键字搜索城市
